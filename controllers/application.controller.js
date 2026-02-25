@@ -1,5 +1,6 @@
 import Application from "../models/Application.js";
 import Job from "../models/Job.js";
+import ActivityLog from "../models/ActivityLog.js";
 
 // Apply for a job
 export const applyJob = async (req, res) => {
@@ -26,6 +27,14 @@ export const applyJob = async (req, res) => {
         });
 
         await application.save();
+
+        // LOG ACTION
+        await ActivityLog.create({
+            user: req.user.id,
+            action: `Applied for ${job.title}`,
+            entityType: "Application",
+            entityId: application._id
+        });
 
         // Add candidate to job's applicant list (optional, but good for quick access)
         job.applicants.push(req.user.id);
@@ -112,6 +121,14 @@ export const updateApplicationStatus = async (req, res) => {
         }
 
         await application.save();
+
+        // LOG ACTION
+        await ActivityLog.create({
+            user: req.user.id,
+            action: `Updated status to ${status} for ${application.job.title}`,
+            entityType: "Application",
+            entityId: application._id
+        });
 
         res.status(200).json(application);
     } catch (err) {

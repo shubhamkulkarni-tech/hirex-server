@@ -58,6 +58,11 @@ const jobSchema = new mongoose.Schema(
         ref: "User",
       },
     ],
+    status: {
+      type: String,
+      enum: ["open", "closed"],
+      default: "open",
+    },
   },
   { timestamps: true }
 );

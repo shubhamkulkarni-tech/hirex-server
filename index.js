@@ -8,6 +8,7 @@ import profileRoutes from "./routes/profile.routes.js"; // Ensure filename match
 import candidateRoute from "./routes/candidateRoutes.js";
 import jobRoutes from "./routes/job.routes.js";
 import applicationRoutes from "./routes/application.routes.js";
+import analyticsRoutes from "./routes/analytics.routes.js";
 
 dotenv.config();
 connectDB();
@@ -50,6 +51,7 @@ app.use("/api/profiles", profileRoutes); // <--- CHANGED TO /api/profiles (plura
 app.use("/api/candidates", candidateRoute);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/applications", applicationRoutes);
+app.use("/api/analytics", analyticsRoutes);
 
 app.get("/", (req, res) => {
   res.send("HireX API running");

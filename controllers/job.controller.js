@@ -1,4 +1,5 @@
 import Job from "../models/Job.js";
+import ActivityLog from "../models/ActivityLog.js";
 
 // Create a new job
 export const createJob = async (req, res) => {
@@ -20,6 +21,15 @@ export const createJob = async (req, res) => {
         });
 
         const savedJob = await newJob.save();
+
+        // LOG ACTION
+        await ActivityLog.create({
+            user: req.user.id,
+            action: `Posted new requisition: ${title}`,
+            entityType: "Job",
+            entityId: savedJob._id
+        });
+
         res.status(201).json(savedJob);
     } catch (err) {
         res.status(500).json({ error: err.message });

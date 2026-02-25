@@ -18,8 +18,8 @@ const applicationSchema = new mongoose.Schema(
         },
         status: {
             type: String,
-            enum: ["pending", "accepted", "rejected", "interview_scheduled", "hired"],
-            default: "pending",
+            enum: ["applied", "screening", "interview", "offer", "rejected", "accepted"],
+            default: "applied",
         },
         interviewDate: {
             type: Date,
